@@ -14,11 +14,19 @@
 ```text
 agent-skills/
 ├── README.md
-├── <skill-name>/
-│   ├── SKILL.md          # 必需：YAML frontmatter + Markdown 操作知识
-│   ├── references/       # 可选：按需读取的补充资料（长文、表、排障）
-│   ├── scripts/          # 可选：可执行辅助资源（由 Skill 说明何时用）
-│   └── assets/           # 可选：模板、图片等静态资源
+├── CONTRIBUTING.md
+├── skills/
+│   └── <skill-name>/
+│       ├── SKILL.md      # 必需：YAML frontmatter + Markdown 操作知识
+│       ├── references/   # 可选：按需读取的补充资料（长文、表、排障）
+│       ├── scripts/      # 可选：可执行辅助资源（由 Skill 说明何时用）
+│       └── assets/       # 可选：模板、图片等静态资源
+├── templates/
+│   └── SKILL.md          # 新 Skill 模板
+├── scripts/
+│   └── validate.mjs      # 目录与 frontmatter 校验
+└── tests/
+    └── validate.test.mjs
 ```
 
 `SKILL.md` 的 frontmatter 至少包含：
@@ -42,8 +50,8 @@ description: 说明何时使用、能帮模型完成什么；一行可读。
 
 | 目录 | 用途 |
 |---|---|
-| `browser/` | 受控 Chrome 浏览、登录态页面读取、标签页与下载操作 |
-| `agent-toolkit/` | 使用 agent-toolkit（旧称 my-workshop）的多步能力与 Workflow |
+| `skills/browser/` | 受控 Chrome 浏览、登录态页面读取、标签页与下载操作 |
+| `skills/agent-toolkit/` | 使用 agent-toolkit（旧称 my-workshop）的多步能力与 Workflow |
 
 ## 安装、升级、禁用与删除
 
@@ -54,4 +62,11 @@ description: 说明何时使用、能帮模型完成什么；一行可读。
 
 ## 验证
 
-本库只含文本资产。修改后至少检查 frontmatter、目录名与 `name` 一致，并用 Host 的 Skill 加载器跑一次发现/加载/引用读取测试（my-agent 的 `npm test` 包含对应回归）。
+本库只含文本资产。修改后运行：
+
+```bash
+node scripts/validate.mjs
+node --test tests/validate.test.mjs
+```
+
+再用 Host 的 Skill 加载器跑一次发现/加载/引用读取测试（my-agent 的 `npm test` 包含对应回归，并会自动识别本仓库的 `skills/` 目录）。
