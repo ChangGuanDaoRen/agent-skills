@@ -1,0 +1,57 @@
+# agent-skills
+
+独立维护的 Agent Skills 资产库，采用开放的 Agent Skills 目录与 `SKILL.md` 格式。Skill 只保存「任务知识、判断流程与操作方法」，不是工具实现，也不包含任何 MCP Server 代码。
+
+## 定位与边界
+
+- Skill 通过名称与描述被 Host 发现，按任务相关性按需加载；不会默认把全文塞进系统提示词。
+- Skill 可以引用 MCP 服务名与工具名，但不依赖 MCP 的源码、安装路径或运行时；MCP 也不依赖 Skill。
+- 工具参数、Schema、返回字段与错误码以对应 MCP 服务实时提供的 `tools/list` 与说明为准；Skill 不复制完整技术文档。
+- 本库不是远程仓库的镜像，也不默认发布到任何地方；是否创建远程仓库、采用何种许可证由维护者决定。
+
+## 标准结构
+
+```text
+agent-skills/
+├── README.md
+├── <skill-name>/
+│   ├── SKILL.md          # 必需：YAML frontmatter + Markdown 操作知识
+│   ├── references/       # 可选：按需读取的补充资料（长文、表、排障）
+│   ├── scripts/          # 可选：可执行辅助资源（由 Skill 说明何时用）
+│   └── assets/           # 可选：模板、图片等静态资源
+```
+
+`SKILL.md` 的 frontmatter 至少包含：
+
+```yaml
+---
+name: skill-name
+description: 说明何时使用、能帮模型完成什么；一行可读。
+---
+```
+
+规则：
+
+- `name` 必须等于目录名，使用小写字母、数字与连字符，1–64 字。
+- `description` 必须非空且不超过 1024 字，写清触发场景，不要只写泛泛介绍。
+- 正文是操作知识与判断流程，保持短小；长资料放 `references/`，由 SKILL.md 指引按需读取。
+- 可选字段与扩展信息放在 frontmatter 的 `license`、`compatibility`、`metadata` 等标准字段中；不写本机绝对路径、个人机器配置、账号或密钥。
+- 教程、MCP README 全文、工具 Schema 清单不复制进 Skill。
+
+## 当前 Skills
+
+| 目录 | 用途 |
+|---|---|
+| `browser/` | 受控 Chrome 浏览、登录态页面读取、标签页与下载操作 |
+| `agent-toolkit/` | 使用 agent-toolkit（旧称 my-workshop）的多步能力与 Workflow |
+
+## 安装、升级、禁用与删除
+
+- **安装**：把完整 Skill 目录放入本库或 Host 配置的额外 Skills 根目录（my-agent 默认读取本目录，可用 `MY_AGENT_SKILLS_DIR` 指定）。
+- **升级**：整体替换同名目录，保留 frontmatter 中 `name` 与目录一致；Host 每轮现场读取，改完下一轮生效。
+- **启用/禁用**：由 Host 管理（my-agent 通过委员 `skills` 选择或全局禁用配置）；禁用某个 Skill 不需要删除文件。
+- **删除**：先确认不再需要并从 Host 选择中移除，再归档或删除目录；不静默丢用户数据。
+
+## 验证
+
+本库只含文本资产。修改后至少检查 frontmatter、目录名与 `name` 一致，并用 Host 的 Skill 加载器跑一次发现/加载/引用读取测试（my-agent 的 `npm test` 包含对应回归）。
