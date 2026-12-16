@@ -53,6 +53,13 @@ description: 说明何时使用、能帮模型完成什么；一行可读。
 | `skills/browser/` | 受控 Chrome 浏览、登录态页面读取、标签页与下载操作 |
 | `skills/agent-toolkit/` | 使用 agent-toolkit（旧称 my-workshop）的多步能力与 Workflow |
 
+
+## 跨 Agent 使用
+
+- **my-agent**：默认根目录 `../agent-skills`，自动识别本仓库的 `skills/` 子目录（也可用 `MY_AGENT_SKILLS_DIR` 指向本仓库根或 `skills/`）。只读取 frontmatter 索引，命中任务时才 `skill_load` / `skill_read_reference`。
+- **Pi**：Pi 发现 `~/.pi/agent/skills/<name>/SKILL.md`。用 `agent-config` 按 Profile 同步本仓库启用的 Skill 到 Pi 技能目录（`agent-config sync --host pi`），或手工把需要的 Skill 目录复制到该目录；Pi 与 my-agent 共用同一份标准格式，不需要依赖任何 Host 的实现。
+- **其他 Host**：只要遵循开放的 Agent Skills 目录格式（`<name>/SKILL.md` + 可选 `references/scripts/assets`），即可直接使用 `skills/` 下的独立技能目录。
+
 ## 安装、升级、禁用与删除
 
 - **安装**：把完整 Skill 目录放入本库或 Host 配置的额外 Skills 根目录（my-agent 默认读取本目录，可用 `MY_AGENT_SKILLS_DIR` 指定）。
