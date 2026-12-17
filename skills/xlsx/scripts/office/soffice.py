@@ -44,27 +44,28 @@ def get_soffice_env() -> dict:
 def find_soffice() -> str:
     """Locate the LibreOffice CLI executable.
 
-    Order: SOFFICE_PATH environment variable -> ``soffice`` on PATH.
-    On Windows a .cmd/.bat wrapper is executed through cmd.exe.
+    Order: SOFFICE_PATH environment variable -> ``soffice`` on PATH
+    (on Windows .com/.exe, never a .cmd/.bat wrapper: batch files mangle
+    macro URIs containing &).
     """
     explicit = os.environ.get("SOFFICE_PATH", "").strip()
     if explicit and os.path.isfile(explicit):
         return explicit
-    found = shutil.which("soffice") or shutil.which("soffice.com") or shutil.which("soffice.exe")
-    if found:
+    found = shutil.which("soffice")
+    if found and not found.lower().endswith((".cmd", ".bat")):
         return found
+    for name in ("soffice.com", "soffice.exe"):
+        found = shutil.which(name)
+        if found:
+            return found
     raise FileNotFoundError(
         "soffice not found: install LibreOffice and put soffice on PATH, or set SOFFICE_PATH"
     )
 
 
 def soffice_argv(args: Iterable[str]) -> list[str]:
-    """Build the argv to launch LibreOffice (handles Windows .cmd wrappers)."""
-    exe = find_soffice()
-    argv = [str(a) for a in args]
-    if os.name == "nt" and exe.lower().endswith((".cmd", ".bat")):
-        return ["cmd.exe", "/c", exe] + argv
-    return [exe] + argv
+    """Build the argv to launch LibreOffice."""
+    return [find_soffice()] + [str(a) for a in args]
 
 
 def run_soffice(args: Iterable[str], **kwargs) -> subprocess.CompletedProcess:
@@ -80,6 +81,8 @@ def run_soffice(args: Iterable[str], **kwargs) -> subprocess.CompletedProcess:
                 tempfile.TemporaryDirectory(prefix="lo_input_", ignore_cleanup_errors=True)
             ))
             args = [_without_outside_links(str(a), copies / str(i)) for i, a in enumerate(args)]
+        if kwargs.get("text") or kwargs.get("universal_newlines"):
+            kwargs.setdefault("errors", "replace")
         return subprocess.run(soffice_argv(args), env=get_soffice_env(), **kwargs)
 
 
