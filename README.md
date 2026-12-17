@@ -52,14 +52,11 @@ description: 说明何时使用、能帮模型完成什么；一行可读。
 |---|---|
 | `skills/browser/` | 受控 Chrome 浏览、登录态页面读取、标签页与下载操作 |
 | `skills/agent-toolkit/` | 使用 agent-toolkit（旧称 my-workshop）的多步能力与 Workflow |
-| `skills/docx/` | Word 文档（.docx/.dotx）创建、读取、编辑、批注与修订处理 |
-| `skills/xlsx/` | 电子表格（.xlsx/.xlsm/.csv）创建、读写、公式重算与格式化 |
-| `skills/pptx/` | 演示文稿（.pptx/.potx）创建、读取、编辑、模板与渲染检查 |
-| `skills/pdf/` | PDF 文本/表格提取、合并拆分、表单填写、生成与水印 |
+| `skills/office/` | 统一处理 Word / Excel / PowerPoint / PDF：创建、读取、编辑、校验、转换、表单与 OCR（入口 `SKILL.md` 路由到 `references/docx.md`、`xlsx.md`、`pptx.md`、`pdf.md`） |
 
 ### 第三方技能
 
-`docx` / `xlsx` / `pptx` / `pdf` 四个技能取自 [`anthropics/skills`](https://github.com/anthropics/skills)（提交 `c82f95bc9d46711013adb11f692bcd915f559ce0`），Apache-2.0 许可，许可证副本在各自 `references/LICENSE.txt`。入仓时做了适配：Windows 下 `soffice.py` 去掉 `AF_UNIX` shim、按 `SOFFICE_PATH` / PATH 解析 LibreOffice 可执行文件；`accept_changes.py` / `recalc.py` 改用同一解析；`pdf` 的 FORMS/REFERENCE 移入 `references/`；SKILL.md 去掉沙盒专属的 preinstalled 措辞。
+`skills/office/` 的格式指南与脚本合并自 [`anthropics/skills`](https://github.com/anthropics/skills) 的 `docx` / `xlsx` / `pptx` / `pdf` 四个技能（提交 `c82f95bc9d46711013adb11f692bcd915f559ce0`），Apache-2.0 许可；许可证与来源说明在 `skills/office/references/licenses/Apache-2.0.txt` 与 `NOTICE.md`。合并时按统一入口重整：`SKILL.md` 做格式路由，四份格式指南移入 `references/*.md`（PDF 的 FORMS/REFERENCE 改为 `pdf_forms.md`/`pdf_reference.md`），`scripts/office/` 共享包去重，格式脚本分别在 `scripts/docx/`、`scripts/xlsx/`、`scripts/pptx/`、`scripts/pdf/`；脚本路径与相对导入同步调整，Windows 下 `soffice.py` 跳过 AF_UNIX shim、按 `SOFFICE_PATH` / PATH 解析 LibreOffice 可执行文件，`recalc.py` / `accept_changes.py` 同步适配。
 
 
 ## 跨 Agent 使用
