@@ -53,6 +53,14 @@ description: 说明何时使用、能帮模型完成什么；一行可读。
 | `skills/browser/` | 受控 Chrome 浏览、登录态页面读取、标签页与下载操作 |
 | `skills/agent-toolkit/` | 使用 agent-toolkit（旧称 my-workshop）的多步能力与 Workflow |
 | `skills/office/` | 统一处理 Word / Excel / PowerPoint / PDF：创建、读取、编辑、校验、转换、表单与 OCR（入口 `SKILL.md` 路由到 `references/docx.md`、`xlsx.md`、`pptx.md`、`pdf.md`） |
+| `skills/blender/` | 在正在运行的 Blender 里建模、材质与 UV、烘焙、绑骨、动画、物理、灯光渲染、导出交接（配 MifBlender MCP，工具名 `mifblender`） |
+
+### 关于 blender 技能
+
+`skills/blender/` 是自写的一份路由技能，**没有**收录上游 `mifsopo1/MifBlender` 自带的 8 份技能文本。
+原因：那些文本随 PyPI 包 `mifblender-mcp` 分发，属于 MifBlender MCP Server License（免费使用，
+但只允许原样分享，不允许发布修改版），与本仓库的 MIT 许可不兼容；把它们抄进来等于转授许可。
+上游文本由服务端在运行时通过 `mif_help('<方向>')` 现场提供，本技能只负责指路与纪律。
 
 ### 第三方技能
 
@@ -63,6 +71,8 @@ description: 说明何时使用、能帮模型完成什么；一行可读。
 
 - **my-agent**：默认根目录 `../agent-skills`，自动识别本仓库的 `skills/` 子目录（也可用 `MY_AGENT_SKILLS_DIR` 指向本仓库根或 `skills/`）。只读取 frontmatter 索引，命中任务时才 `skill_load` / `skill_read_reference`。
 - **Pi**：Pi 发现 `~/.pi/agent/skills/<name>/SKILL.md`。用 `agent-config` 按 Profile 同步本仓库启用的 Skill 到 Pi 技能目录（`agent-config sync --host pi`），或手工把需要的 Skill 目录复制到该目录；Pi 与 my-agent 共用同一份标准格式，不需要依赖任何 Host 的实现。
+- **Trae**：全局技能目录 `~/.trae-cn/skills/<name>/SKILL.md`，按需加载 `SKILL.md` 与 `references/`、`scripts/`、`assets/`。当前物化副本为 `browser`、`computer-use`、`office`（`agent-toolkit` 声明 `requires-mcp: agent-toolkit`，Trae 未挂该 MCP，不复制）；必须整目录物理复制，不用 junction/symlink。修改本库后重新复制，例如 Git Bash：`for n in browser computer-use office; do rm -rf ~/.trae-cn/skills/$n; cp -r skills/$n ~/.trae-cn/skills/$n; done`。
+- **Qoder**：全局技能目录 `~/.qoder-cn/skills/<name>/SKILL.md`（Qoder 技能扫描明确拒绝符号链接，必须物理复制）。当前物化副本为 `browser`、`computer-use`、`agent-toolkit`、`office`；Qoder 已有 `browser` 与 `agent-toolkit` MCP，技能有对应服务。修改本库后重新复制，例如 Git Bash：`for n in browser computer-use agent-toolkit office; do rm -rf ~/.qoder-cn/skills/$n; cp -r skills/$n ~/.qoder-cn/skills/$n; done`。
 - **其他 Host**：只要遵循开放的 Agent Skills 目录格式（`<name>/SKILL.md` + 可选 `references/scripts/assets`），即可直接使用 `skills/` 下的独立技能目录。
 
 ## 安装、升级、禁用与删除
