@@ -54,6 +54,14 @@ description: 说明何时使用、能帮模型完成什么；一行可读。
 | `skills/agent-toolkit/` | 使用 agent-toolkit（旧称 my-workshop）的多步能力与 Workflow |
 | `skills/office/` | 统一处理 Word / Excel / PowerPoint / PDF：创建、读取、编辑、校验、转换、表单与 OCR（入口 `SKILL.md` 路由到 `references/docx.md`、`xlsx.md`、`pptx.md`、`pdf.md`） |
 | `skills/blender/` | 在正在运行的 Blender 里建模、材质与 UV、烘焙、绑骨、动画、物理、灯光渲染、导出交接（配 MifBlender MCP，工具名 `mifblender`） |
+| `skills/zotero/` | 读写本机 Zotero 文献库：检索、读 PDF、元数据与分类标签、笔记标注、按 DOI 入库、导出参考文献（配 zotero-mcp，CLI 为 `zotero-cli`） |
+
+### 关于 zotero 技能
+
+`skills/zotero/` 改写自 [`54yyyu/zotero-mcp`](https://github.com/54yyyu/zotero-mcp) 的
+`zotero-cli` 技能（MIT），保留其「先找 key 再动 key」「`--json` 稳定结构」「破坏性操作先确认」
+「标注先 dry-run」四条纪律，补入本机事实（本地 API 端口、写授权位置、未装 semantic extra 的口径）。
+完整命令参数不复制进正文，放 `references/cli-reference.md`（由上游 CLI 参数表生成）。
 
 ### 关于 blender 技能
 
