@@ -1,6 +1,6 @@
 ---
 name: browser
-description: 通过受控调试浏览器（agent-browser MCP）打开网页、读取登录后的页面内容、点击填表、下载文件或排查浏览器连接；纯读取公网网页时应优先用 web-search。
+description: 通过受控调试浏览器（agent-browser MCP）打开网页、读取登录后的页面内容、点击填表、下载文件或排查浏览器连接；纯读取公网网页时应优先用 search（agent-search MCP）。
 ---
 
 # browser
@@ -9,7 +9,7 @@ description: 通过受控调试浏览器（agent-browser MCP）打开网页、�
 
 - 页面需要登录态、Cookie 或真实浏览器上下文才能看到内容。
 - 需要点击、填表、切换标签页、等待页面脚本渲染，或原生下载文件。
-- 只需要读取公网静态正文、搜索结果或一般文档时，先用 `web-search` 的检索/抓取工具，不要为读一段正文启动浏览器。
+- 只需要读取公网静态正文、搜索结果或一般文档时，先用 `search`（agent-search MCP）的检索/抓取工具，不要为读一段正文启动浏览器。
 
 ## 先看服务能力
 

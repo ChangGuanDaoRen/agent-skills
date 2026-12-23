@@ -8,7 +8,7 @@ description: 通过 computer-use-mcp 桌面控制服务对 Windows 桌面 GUI“
 ## 什么时候用
 
 - 目标只能通过 Windows 桌面 GUI 操作（点按钮、填表、切换窗口、读屏幕上的内容），且没有命令行或 API。
-- 网页操作优先 `browser` 服务；纯文本网页优先 `search`；纯控件树的脚本化操作可退回 `desktop-uia` 这类 CLI 工具。
+- 网页操作优先 `browser` 服务；纯文本网页优先 `search`；纯控件树的脚本化操作仍用本服务的窗口/控件工具（原 `desktop-uia` 脚本已于 2026-12-19 删除）。
 - 只是看文件、处理文档或服务不可用时，不要用它。
 
 ## 先看服务能力
