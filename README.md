@@ -55,6 +55,9 @@ description: 说明何时使用、能帮模型完成什么；一行可读。
 | `skills/office/` | 统一处理 Word / Excel / PowerPoint / PDF：创建、读取、编辑、校验、转换、表单与 OCR（入口 `SKILL.md` 路由到 `references/docx.md`、`xlsx.md`、`pptx.md`、`pdf.md`） |
 | `skills/blender/` | 在正在运行的 Blender 里建模、材质与 UV、烘焙、绑骨、动画、物理、灯光渲染、导出交接（配 MifBlender MCP，工具名 `mifblender`） |
 | `skills/zotero/` | 读写本机 Zotero 文献库：检索、读 PDF、元数据与分类标签、笔记标注、按 DOI 入库、导出参考文献（配 zotero-mcp，CLI 为 `zotero-cli`） |
+| `skills/machine-facts/` | 本机事实库的读法：`machine` MCP 的查询顺序、每条事实带复核日期的纪律、不写凭证、事实就地改数值；服务不可用时从 `references/core.md` 起手 |
+| `skills/personal-memory/` | 长期记忆库的读写纪律：唯一入口是记忆引擎（`memory_context` / `memory_search` / `memory_get`），禁止直读索引与条目文件，写入只走 `memory_add` / `memory_supersede` |
+| `skills/proxy/` | 本机代理管理器的只读排查：端口与角色、只读检查四步、内核启停属高危先问、端口被占不杀进程、节点凭据不读出不外传 |
 
 ### 关于 zotero 技能
 
@@ -69,6 +72,16 @@ description: 说明何时使用、能帮模型完成什么；一行可读。
 原因：那些文本随 PyPI 包 `mifblender-mcp` 分发，属于 MifBlender MCP Server License（免费使用，
 但只允许原样分享，不允许发布修改版），与本仓库的 MIT 许可不兼容；把它们抄进来等于转授许可。
 上游文本由服务端在运行时通过 `mif_help('<方向>')` 现场提供，本技能只负责指路与纪律。
+
+### 关于本机指针型技能（machine-facts / personal-memory / proxy）
+
+这三个技能只在本机有意义，正文写的是「怎么用本机服务」，不是通用知识：
+
+- `skills/machine-facts/`：指向 `C:\tools\machine-facts` 的七节本机事实与 `machine` MCP 的查询顺序；服务不可用时的退路是从 `references/core.md` 起手。
+- `skills/personal-memory/`：指向 `C:\my\memory` 的读写纪律；唯一入口是记忆引擎（`memory_context` / `memory_search` / `memory_get`），禁止直读 `index.md` / `entries/`，写入只走 `memory_add` / `memory_supersede`。
+- `skills/proxy/`：指向 `C:\tools\proxy` 的只读排查顺序；内核启停属高危动作、端口被占只报错不杀进程、节点凭据不读出不外传。
+
+它们与本文件「不写本机绝对路径、个人机器配置」的通用规则不同：正文含本机绝对路径、端口与服务名，换一台机器、或换一个没挂对应 MCP 的 Host，照搬无效。这是有意的例外——技能的价值就在「这台机器上该走哪条路、什么不许做」，脱掉本机语境只剩空话。三个技能都不含凭据、Token、Cookie、账号或节点配置。
 
 ### 第三方技能
 
