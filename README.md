@@ -91,14 +91,14 @@ description: 说明何时使用、能帮模型完成什么；一行可读。
 ## 跨 Agent 使用
 
 - **my-agent**：默认根目录 `../agent-skills`，自动识别本仓库的 `skills/` 子目录（也可用 `MY_AGENT_SKILLS_DIR` 指向本仓库根或 `skills/`）。只读取 frontmatter 索引，命中任务时才 `skill_load` / `skill_read_reference`。
-- **Pi**：Pi 发现 `~/.pi/agent/skills/<name>/SKILL.md`。用 `agent-config` 按 Profile 同步本仓库启用的 Skill 到 Pi 技能目录（`agent-config sync --host pi`），或手工把需要的 Skill 目录复制到该目录；Pi 与 my-agent 共用同一份标准格式，不需要依赖任何 Host 的实现。
+- **Pi**：Pi 发现 `~/.pi/agent/skills/<name>/SKILL.md`。技能一律先进本库，再由 `agent-config` 按 Profile 同步到 Pi 技能目录（`agent-config sync --host pi`），或从本库整目录物理复制到该目录；Host 目录只是副本，不直接编辑、新增或删除，副本与本库不一致时报给用户并按本库重建；Pi 与 my-agent 共用同一份标准格式，不需要依赖任何 Host 的实现。
 - **Trae**：全局技能目录 `~/.trae-cn/skills/<name>/SKILL.md`，按需加载 `SKILL.md` 与 `references/`、`scripts/`、`assets/`。当前物化副本为 `browser`、`computer-use`、`office`（`agent-toolkit` 声明 `requires-mcp: agent-toolkit`，Trae 未挂该 MCP，不复制）；必须整目录物理复制，不用 junction/symlink。修改本库后重新复制，例如 Git Bash：`for n in browser computer-use office; do rm -rf ~/.trae-cn/skills/$n; cp -r skills/$n ~/.trae-cn/skills/$n; done`。
 - **Qoder**：全局技能目录 `~/.qoder-cn/skills/<name>/SKILL.md`（Qoder 技能扫描明确拒绝符号链接，必须物理复制）。当前物化副本为 `browser`、`computer-use`、`agent-toolkit`、`office`；Qoder 已有 `browser` 与 `agent-toolkit` MCP，技能有对应服务。修改本库后重新复制，例如 Git Bash：`for n in browser computer-use agent-toolkit office; do rm -rf ~/.qoder-cn/skills/$n; cp -r skills/$n ~/.qoder-cn/skills/$n; done`。
 - **其他 Host**：只要遵循开放的 Agent Skills 目录格式（`<name>/SKILL.md` + 可选 `references/scripts/assets`），即可直接使用 `skills/` 下的独立技能目录。
 
 ## 安装、升级、禁用与删除
 
-- **安装**：把完整 Skill 目录放入本库或 Host 配置的额外 Skills 根目录（my-agent 默认读取本目录，可用 `MY_AGENT_SKILLS_DIR` 指定）。
+- **安装**：把完整 Skill 目录放入本库 `skills/`，本库是唯一源；落到 Host 时由 `agent-config sync` 或整目录物理复制产生副本，不在 Host 侧单独新增技能（my-agent 默认直接读取本库，可用 `MY_AGENT_SKILLS_DIR` 指定）。
 - **升级**：整体替换同名目录，保留 frontmatter 中 `name` 与目录一致；Host 每轮现场读取，改完下一轮生效。
 - **启用/禁用**：由 Host 管理（my-agent 通过委员 `skills` 选择或全局禁用配置）；禁用某个 Skill 不需要删除文件。
 - **删除**：先确认不再需要并从 Host 选择中移除，再归档或删除目录；不静默丢用户数据。
