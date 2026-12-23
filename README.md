@@ -58,6 +58,9 @@ description: 说明何时使用、能帮模型完成什么；一行可读。
 | `skills/machine-facts/` | 本机事实库的读法：`machine` MCP 的查询顺序、每条事实带复核日期的纪律、不写凭证、事实就地改数值；服务不可用时从 `references/core.md` 起手 |
 | `skills/personal-memory/` | 长期记忆库的读写纪律：唯一入口是记忆引擎（`memory_context` / `memory_search` / `memory_get`），禁止直读索引与条目文件，写入只走 `memory_add` / `memory_supersede` |
 | `skills/proxy/` | 本机代理管理器的只读排查：端口与角色、只读检查四步、内核启停属高危先问、端口被占不杀进程、节点凭据不读出不外传 |
+| `skills/javascript-animation/` | 用 JS 逐帧画完整短片：canvas 纯函数 `draw(frame)`、分镜数据、`withCamera` 镜头、导 MP4 与自检（起始骨架在 `assets/starter.html`） |
+| `skills/explainer-video/` | 解说短片流水线：文案 → 分镜 → 场景 → 配音与字幕对齐 → 剪辑 → 打磨，含节拍配比与时长预算 |
+| `skills/animation-principles/` | 动效原理：时长档位、缓动曲线选型、stagger、预备与跟随、十二原则、曲线编辑 |
 
 ### 关于 zotero 技能
 
@@ -84,6 +87,8 @@ description: 说明何时使用、能帮模型完成什么；一行可读。
 它们与本文件「不写本机绝对路径、个人机器配置」的通用规则不同：正文含本机绝对路径、端口与服务名，换一台机器、或换一个没挂对应 MCP 的 Host，照搬无效。这是有意的例外——技能的价值就在「这台机器上该走哪条路、什么不许做」，脱掉本机语境只剩空话。三个技能都不含凭据、Token、Cookie、账号或节点配置。
 
 ### 第三方技能
+
+`skills/javascript-animation/`、`skills/explainer-video/`、`skills/animation-principles/` 收自 [`iart-ai/motion-skills`](https://github.com/iart-ai/motion-skills)（commit `eaa73411fc299ef205c89ada88f0d74f018378d1`，MIT，许可证原文在各自的 `references/licenses/MIT-iart.txt`）。入库时按本库结构重整，正文语义未改：`templates/starter.html` 移到 `assets/starter.html` 并同步改写 `SKILL.md` 与 `references/techniques.md` 里的引用路径；上游技能根目录的 `LICENSE` 移入 `references/licenses/`；丢弃上游两个 0 字节 `README.md`。上游 `javascript-animation` 正文两处提到仓库里并不存在的 `soundtrack` 技能，属上游文档错误，原样保留未改。
 
 `skills/office/` 的格式指南与脚本合并自 [`anthropics/skills`](https://github.com/anthropics/skills) 的 `docx` / `xlsx` / `pptx` / `pdf` 四个技能（提交 `c82f95bc9d46711013adb11f692bcd915f559ce0`），Apache-2.0 许可；许可证与来源说明在 `skills/office/references/licenses/Apache-2.0.txt` 与 `NOTICE.md`。合并时按统一入口重整：`SKILL.md` 做格式路由，四份格式指南移入 `references/*.md`（PDF 的 FORMS/REFERENCE 改为 `pdf_forms.md`/`pdf_reference.md`），`scripts/office/` 共享包去重，格式脚本分别在 `scripts/docx/`、`scripts/xlsx/`、`scripts/pptx/`、`scripts/pdf/`；脚本路径与相对导入同步调整，Windows 下 `soffice.py` 跳过 AF_UNIX shim、按 `SOFFICE_PATH` / PATH 解析 LibreOffice 可执行文件，`recalc.py` / `accept_changes.py` 同步适配。
 
