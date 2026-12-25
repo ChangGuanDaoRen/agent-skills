@@ -43,6 +43,7 @@ description: 通过受控Chrome（官方Chrome DevTools MCP本地适配版browse
 
 - `doctor` 显示 CDP 未起：请求或用 `browser-local.launch` 启动现有受控 Chrome，不要改用其他浏览器或自建 profile。
 - 启动器报 profile 守卫或配置/补丁校验失败：停止操作并报告具体错误；不要绕过 launcher、删除补丁或直接调用上游裸包。
+- 浏览器启动失败（守卫超时、9235 连不上或校验失败）：不要反复重试或绕过。先完成当前任务中不依赖浏览器的其余工作，最后向用户汇报失败现象与错误原文、已完成部分、因浏览器未完成的部分。
 - `list_pages` 为空：先用 `browser` 的 `new_page` 建自己的页面；不要用旧脚本认领用户标签。
 - `new_page` 报 owner 已有打开页面：复用当前页的 pageId 做 `navigate_page`，或先 `close_page`。
 - 页面空白、导航失败、登录态失效：说明具体现象；需要用户重新登录时不要复制 profile 或 Cookie。

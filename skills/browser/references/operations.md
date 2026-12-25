@@ -20,6 +20,7 @@
 - 健康检查只读，不启动/关闭浏览器；`doctor` 的代理/PAC 降级不等于浏览器没启动。
 - 唯一入口是 `C:\\tools\\agent-browser\\chrome\\debug_browser.py` 启动的 `profiles\\chrome`（CDP 9235）。`browser` 启动器只连接这个端口，并通过 9235 监听 PID 的 `Win32_Process` 命令行核对 `--user-data-dir=C:\\tools\\agent-browser\\profiles\\chrome` 与 `--remote-debugging-port=9235`；不匹配就拒绝启动。
 - 启动器缺补丁、配置不合规、上游版本不是 1.17.0 或补丁哈希漂移时 fail-closed；按报错运行准备脚本或重装固定版本，不要用 `npx @latest` 或裸包绕过。
+- 守卫的 PowerShell 探测超时 30 秒、失败不重试，超时即拒绝启动。遇启动失败不反复重启；先完成其余不依赖浏览器的工作，最后汇报失败原因与未完成部分。
 - 系统代理、端口与启动入口由机器环境管理；具体读数用机器事实服务查询，不在 Skill 里写死。
 
 ## 调试与工具选择
